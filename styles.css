@@ -452,6 +452,109 @@ h1 {
 }
 
 /* ============================================================
+   Showcase gallery — dark, immersive, brand-toned.
+   The App Store screenshots live on near-black so their own
+   dark surrounds melt into the section and the phones float.
+   ============================================================ */
+.showcase {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(64px, 9vw, 112px) 0 clamp(56px, 8vw, 96px);
+  background: radial-gradient(120% 90% at 50% -10%, #17131f 0%, #0c0c10 58%);
+  color: #fff;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.showcase-glow {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(8px);
+}
+.showcase-glow--a {
+  top: -160px; right: -120px;
+  width: 520px; height: 520px;
+  background: radial-gradient(circle, rgba(108,92,231,0.30), rgba(108,92,231,0) 64%);
+}
+.showcase-glow--b {
+  bottom: -220px; left: -160px;
+  width: 560px; height: 560px;
+  background: radial-gradient(circle, rgba(30,58,138,0.34), rgba(30,58,138,0) 66%);
+}
+.showcase-head { position: relative; z-index: 1; }
+.showcase-title { color: #fff; margin-bottom: 16px; }
+.showcase-lede {
+  max-width: 46ch;
+  margin: 0 auto;
+  text-align: center;
+  color: rgba(255,255,255,0.66);
+  font-size: clamp(1rem, 2vw, 1.14rem);
+}
+
+/* Horizontal scroll-snap rail. Bleeds full-width but the first
+   card lines up with the .wrap gutter on any viewport. */
+.shot-gallery {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: clamp(16px, 2.4vw, 28px);
+  margin-top: clamp(36px, 5vw, 56px);
+  padding: 8px max(24px, calc((100% - var(--wrap)) / 2)) 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.shot-gallery::-webkit-scrollbar { display: none; }
+.shot {
+  flex: 0 0 auto;
+  width: clamp(232px, 26vw, 292px);
+  margin: 0;
+  scroll-snap-align: center;
+}
+.shot img {
+  width: 100%;
+  height: auto;
+  border-radius: 30px;
+  border: 1px solid rgba(255,255,255,0.10);
+  box-shadow:
+    0 2px 0 rgba(255,255,255,0.05) inset,
+    0 30px 60px rgba(0,0,0,0.55),
+    0 10px 24px rgba(0,0,0,0.40);
+  transition: transform 0.4s cubic-bezier(0.2,0.7,0.2,1);
+}
+.shot:hover img { transform: translateY(-8px); }
+
+.shot-hint {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  margin: 6px 0 0;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: rgba(255,255,255,0.5);
+}
+
+/* ---------- Phones inside the How-it-works steps ---------- */
+.step-shot {
+  aspect-ratio: 128 / 232;   /* crops the dead side margins, phone reads bigger */
+  margin: -6px -6px 22px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #0b0b0f;
+  border: 1px solid var(--hairline);
+  box-shadow: 0 14px 30px rgba(17,17,17,0.14);
+}
+.step-shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+}
+
+/* ============================================================
    Footer
    ============================================================ */
 .site-footer {
@@ -495,8 +598,14 @@ h1 {
 @media (max-width: 860px) {
   .feature-grid { grid-template-columns: repeat(2, 1fr); }
 }
+/* On desktop pointers you scroll, not swipe — drop the hint. */
+@media (hover: hover) and (pointer: fine) {
+  .shot-hint { display: none; }
+}
+
 @media (max-width: 760px) {
   .nav { display: none; }
+  .shot { width: clamp(256px, 74vw, 300px); }
   .hero-grid { grid-template-columns: 1fr; text-align: center; }
   /* let the grid children shrink to the container instead of forcing it wider */
   .hero-copy, .hero-stage { min-width: 0; max-width: none; margin: 0 auto; }
@@ -519,4 +628,5 @@ h1 {
   * { transition: none !important; }
   .card--hero { transform: none; }
   .hero-stage:hover .card--hero { transform: none; }
+  .shot:hover img { transform: none; }
 }
